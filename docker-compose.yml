@@ -1,0 +1,19 @@
+services:
+  predictive-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inteligencia_comercial_predictiva
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      MODEL_BASE_DIR: ${MODEL_BASE_DIR:-models/exported_models}
+      METRICS_PATH: ${METRICS_PATH:-models/exported_models/metrics_summary.csv}
+      DATA_PATH: ${DATA_PATH:-data/ventas_transacciones_diarias_v2.csv}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data:ro
+    restart: unless-stopped

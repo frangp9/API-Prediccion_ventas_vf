@@ -1,0 +1,31 @@
+{
+    "categoria": "Inyectables",
+    "window_size": 6,
+    "horizon": 6,
+    "unidad_prediccion": "mensual",
+    "modo_entrenamiento": "monthly_iqr_univariate",
+    "outlier_method": "iqr_remove_interpolate",
+    "outlier_limits": {
+        "lower_bound": 80813.69999999998,
+        "upper_bound": 151880.74000000002,
+        "n_outliers_removed": 0,
+        "outlier_months": []
+    },
+    "columnas_usadas": [
+        "Venta_scaled"
+    ],
+    "fecha_minima": "2023-01-01",
+    "fecha_maxima": "2026-05-01",
+    "metricas": {
+        "MAE": 6801.077946428573,
+        "RMSE": 8339.011757926672,
+        "MAPE": 5.540076415309551
+    },
+    "notas_api_docker": {
+        "entrada_modelo": "Tensor 3D con forma (1, window_size, n_features)",
+        "orden_features": [
+            "Venta_scaled"
+        ],
+        "postproceso": "Aplicar scaler.inverse_transform y truncar predicciones negativas a 0"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "categoria": "Gel",
+    "window_size": 6,
+    "horizon": 6,
+    "unidad_prediccion": "mensual",
+    "modo_entrenamiento": "monthly_iqr_univariate",
+    "outlier_method": "iqr_remove_interpolate",
+    "outlier_limits": {
+        "lower_bound": 42225.755000000005,
+        "upper_bound": 97667.715,
+        "n_outliers_removed": 0,
+        "outlier_months": []
+    },
+    "columnas_usadas": [
+        "Venta_scaled"
+    ],
+    "fecha_minima": "2023-01-01",
+    "fecha_maxima": "2026-05-01",
+    "metricas": {
+        "MAE": 3141.797276785716,
+        "RMSE": 4342.269932176023,
+        "MAPE": 4.065541544398343
+    },
+    "notas_api_docker": {
+        "entrada_modelo": "Tensor 3D con forma (1, window_size, n_features)",
+        "orden_features": [
+            "Venta_scaled"
+        ],
+        "postproceso": "Aplicar scaler.inverse_transform y truncar predicciones negativas a 0"
+    }
+}
